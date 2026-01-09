@@ -15,7 +15,7 @@ export default function Header(props) {
             <a className="nav-link active" aria-current="page" href="#">Home</a>
           </li>
           <li className="nav-item">
-            <a className="nav-link" href="#">About</a>
+            <a className="nav-link" href="https://blogs-opal-two.vercel.app/">About</a>
           </li>
         </ul>
         {props.searchBar?<form className="d-flex" role="search">
@@ -34,4 +34,5 @@ Header.defaultProps ={
 
 Header.propTypes={
   title:PropTypes.string      //object don't use ";"
+
 }
