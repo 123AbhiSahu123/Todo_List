@@ -1,4 +1,4 @@
-import logo from './logo.svg';
+// import logo from './logo.svg';
 import './App.css';
 import Header from './MyComponents/Header';
 import { Footer } from './MyComponents/Footer';
@@ -28,8 +28,8 @@ function App() {
   const addTodo = (title, desc) => {
     console.log("I am adding this todo", title, desc)
     let sno;
-    if (todos.length==0) {
-      sno = 0;
+    if (todos.length===0) {
+      sno = 1;
     }
     else {
       sno = todos[todos.length - 1].sno + 1;

@@ -14,7 +14,7 @@ PS E:\Programing\ReactJs\Practice> npm create vite@latest my-react-app -- --temp
 * react foundation ready only thse commands.
 
 				
-				Fetching api
+# Fetching api
 
 # Http method:- 
 Client ----> Server Http request.
@@ -31,31 +31,6 @@ PS E:\Programing\ReactJs\Practice>npm install axios    //-- run this command
 
 # for any api we use :- https://jsonplaceholder.typicode.com/  //goes routes in after add '/posts'
   api json format:-  https://jsonplaceholder.typicode.com/posts
-
-
-poject/src/App.jsx   //index.jsx main file and app.jsx routefile 
-import { useEffect } from "react";
-import { getPost } from "./api/PostApi";
-
-function App() {
-  // console.log(getPost());
-  const getPostData=async()=>{
-    const res = await getPost();
-    console.log(res.data);
-  }
-
-  useEffect(()=>{
-    getPostData(); 
-  },[]);
-
-  return(
-    <div className="app">
-      <h1>Hello React Curd Operation</h1>
-    </div>
-  )
-}
-export default App;
-
 
 
 project/src/api/PostApi.jsx
@@ -84,9 +59,9 @@ export const postData = (post) => {
 // #  Date.now() function se har baar unique ID milegi
 
 
-_______________________________________________________________________________________________________________
+____________________________________________________________________________________________
 
-Learn React What Matters:-
+<!-- Learn React What Matters:-
 * What :-  js library to mantain the frontend efficiently.
 * Why :- efficient and lightweight.
 * how :- create components and makes data if you need it, link the data and change data whenever you want.
@@ -105,7 +80,7 @@ rfc -- react functional component.
 setCount(count+1) or setCount(count-1)
 setCount(prev=>prev+1) or setCount(prev=>prev-1)
 
-______________________________________________________________________
+____________________________________________________________________________________________
 
 &nbsp; for space between two button.
 
@@ -156,108 +131,14 @@ export const EmployeeData = [
         lastName : "Sharma",
         age : 34
     },
-]
+] -->
 
 
 
 
 
-Curd Operation
-project/src/App.jsx 
 
-import React, { useEffect, useState } from "react";
-import './App.css';
-import { EmployeeData } from "./Employee_Data";
-
-function App() {
-  const [data, setData] = useState([]);
-  const [id, setId] = useState(0);
-  const [firstName, setFirstName] = useState('');
-  const [lastName, setLastName] = useState('');
-  const [age, setAge] = useState(0);
-  const [isUpdate, setIsUpdate] = useState(false);
-
-
-  useEffect(() => {
-    setData(EmployeeData)    //we use axios in placed of EmployeeData
-  }, []);
-
-  const handleDelete = (id) => {
-    // alert(id);
-    if (id > 0) {
-      if (window.confirm("Are You Sure!")) {
-        const dt = data.filter(item => item.id !== id);
-        setData(dt);
-      }
-    }
-  }
-
-  const handleClear = (id) => {
-    setId("");
-    setFirstName("");
-    setLastName("");
-    setAge("");
-    setIsUpdate("")
-  }
-
-  const handleEdit = (id) => {
-    const dt = data.filter(item => item.id === id);
-    if (dt !== undefined) {
-      setId(id);
-      setFirstName(dt[0].firstName);
-      setLastName(dt[0].lastName);
-      setAge(dt[0].age);
-      setIsUpdate(true);
-    }
-  }
-
-  const handleUpdate = () => {
-    const index = data.map((item) => {
-      return item.id
-    }).indexOf(id);
-
-    // format dt[index].arrayproperty = state
-    const dt = [...data];
-    dt[index].firstName = firstName;
-    dt[index].lastName = lastName;
-    dt[index].age = age;
-    setData(dt);
-    handleClear();
-  }
-
-
-  const handleSave = (e) => {
-    let error = '';
-    if (firstName === '')
-      error += 'First Name is required, & ';
-
-    if (lastName === '')
-      error += 'Last name is required, & ';
-
-    if (age <= 0)
-      error += 'Age is required,';
-
-    if (error == '') {
-
-      e.preventDefault();
-      const dt = [...data];
-      const newObject = {
-        id: EmployeeData.length + 1,
-        firstName: firstName,
-        lastName: lastName,
-        age: age
-      }
-      dt.push(newObject);
-      setData(dt);
-    }
-
-    else {
-      alert(error);
-    }
-  }
-
-
-  // // without required field
+  <!-- // // without required field
   // const handleSave = (e) => {
   //  e.preventDefault();
   //  const dt = [...data];
@@ -269,72 +150,98 @@ function App() {
   //  }
   //  dt.push(newObject);
   //  setData(dt);
-  // }
+  // } -->
+
+
+Files se bhi pehchan sakte ho:
+
+CRA (react-scripts)    	
+*) public/index.html	
+*) src/index.js	
+*) REACT_APP_...	
+*) 3000	
+
+
+Vite:-
+*) config.js
+*) project root mein
+*) src/main.jsx
+*) VITE_...
+*) 5173
+____________________________________________________________________________________________
+
+<!-- AI implement in Project -->
+
+Project: AI-Powered Todo List
+
+Frontend: Vite + React
+
+Current storage: localStorage
+
+AI integration: CopilotKit + Gemini API
+
+Current manual features: Add Todo + Delete Todo
+
+New AI features: Prompt-based Add Todo + Delete Todo
+
+Future: Multiple pages add karne par bhi AI integration ka structure reusable rahega.
+
+Ek important technical decision: AI ko bhi wahi existing Todo state aur localStorage update karna chahiye jo manual buttons use karte hain. Isse manual aur AI ke tasks alag-alag nahi honge.
+
+
+#) Todo_List/
+React frontend
+
+src/
+
+├── components/
+
+│   ├── TodoForm.js
+
+│   ├── TodoList.js
+
+│   └── AIChatbox.js
+
+├── pages/
+
+│   └── TodoPage.js
+
+├── services/
+
+│   └── todoService.js
+
+├── App.js
+
+└── index.js
 
 
 
 
 
-  return (
-    <div className="app mt-3">
-      <div style={{ display: 'flex', justifyContent: 'center' }}>
-        <div>
-          <label>First Name:
-            <input type="text" value={firstName} placeholder="First Name" onChange={(e) => setFirstName(e.target.value)} />
-          </label>
-        </div>
-        <div>
-          <label>Last Name:
-            <input type="text" value={lastName} placeholder="Last Name" onChange={(e) => setLastName(e.target.value)} />
-          </label>
-        </div>
-        <div>
-          <label>Age:
-            <input type="text" value={age} placeholder="Age" onChange={(e) => setAge(e.target.value)} />
-          </label>
-        </div>
-        <div>
-          {
-            !isUpdate ? <button className="btn btn-primary text-black" onClick={(e) => handleSave(e)}>Save</button>
-              : <button className="btn btn-success text-black" onClick={() => handleUpdate()}>Update</button>
-          }
-          &nbsp;<button className="btn btn-danger text-black" onClick={() => handleClear()}>Clear</button>
-        </div>
-      </div>
 
-      <table className="table table-hover mt-3">
-        <thead>
-          <tr>
-            <td>Sr. No.</td>
-            <td>Id</td>
-            <td>First Name</td>
-            <td>Last Name</td>
-            <td>Age</td>
-            <td>Action</td>
-          </tr>
-        </thead>
-        <tbody>
-          {
-            data.map((item, index) => {
-              return (
-                <tr key={index}>
-                  <td>{index + 1}</td>
-                  <td>{item.id}</td>
-                  <td>{item.firstName}</td>
-                  <td>{item.lastName}</td>
-                  <td>{item.age}</td>
-                  <td>
-                    <button className="btn btn-primary text-black" onClick={() => handleEdit(item.id)}>Edit</button>&nbsp;
-                    <button className="btn btn-danger text-black" onClick={() => handleDelete(item.id)}>Delete</button>
-                  </td>
-                </tr>
-              )
-            })
-          }
-        </tbody>
-      </table>
-    </div>
-  )
-}
-export default App;
+cd ..
+mkdir copilot-server
+cd copilot-server
+npm init -y
+npm install @copilotkit/runtime
 
+implement frontend part
+cd E:\Programing\ReactJs\Todo_AI\Todo_List
+npm install @copilotkit/react-core
+
+
+
+*) "start": "react-scripts start" ka matlab hai ki project Create React App (CRA) par chal raha hai.
+
+*) "dev": "vite" ka matlab hai ki Vite par chal raha hai.
+
+
+//use technology:-
+Part	         Technology
+Frontend	     React.js + Vite
+Language	     JavaScript only
+Backend	       Node.js + Express
+AI integration CopilotKit
+AI Model	     Gemini API
+Storage	       localStorage
+VersionControl Git + GitHub
